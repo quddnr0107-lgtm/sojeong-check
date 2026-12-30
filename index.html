@@ -703,8 +703,16 @@ h1 mark{color:inherit;background:linear-gradient(transparent 60%,var(--yellow) 6
   }
 
   document.addEventListener('click', function(e){
-    var t = e.target.closest ? e.target.closest('[data-copy]') : null;
-    if (t) { e.preventDefault(); copyUrl(); }
+    if (!e.target.closest) return;
+    var t = e.target.closest('[data-copy]');
+    if (t) { e.preventDefault(); copyUrl(); return; }
+    var a = e.target.closest('a[data-act]');
+    if (a) {
+      var act = a.getAttribute('data-act');
+      if (act === 'direct' || act === 'chrome-intent' || act === 'samsung-intent' || act === 'kakao-open') {
+        toast('외부 동의 화면으로 이동해요…', true);
+      }
+    }
   });
 
   /* ---- 실행 ---- */
